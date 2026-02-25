@@ -1,0 +1,145 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  overflow-x:hidden;
+  font-family:"Poppins",sans-serif;
+  background:white;
+}
+
+/* ================= SAFE CENTER FIX ================= */
+/* only center content containers — not all divs */
+section > div{
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* ================= NAVBAR ================= */
+/* spacing between login button and menu */
+header nav{
+  margin-top:28px;
+}
+
+/* keep logo natural */
+header img{
+  max-height:60px;
+}
+
+/* ================= FIX ONLY CONTENT SECTIONS ================= */
+/* target only sections AFTER hero */
+
+/* WhatWeDo */
+section:nth-of-type(2) > div{
+  max-width:1100px;
+}
+
+/* Latest */
+section:nth-of-type(4) > div{
+  max-width:1100px;
+}
+
+/* Events */
+section:nth-of-type(5) > div{
+  max-width:1100px;
+}
+
+/* Notable */
+section:nth-of-type(7) > div{
+  max-width:1100px;
+}
+
+/* Knowledge */
+section:nth-of-type(8) > div{
+  max-width:1100px;
+}
+
+/* ================= HERO SLIDER FIX ================= */
+.slick-slider,
+.slick-list,
+.slick-track{
+  height:100%;
+}
+
+.slick-slide > div{
+  height:100%;
+}
+
+/* remove slider arrows + dots */
+.slick-arrow{
+  display:none !important;
+}
+
+.slick-dots{
+  display:none !important;
+}
+
+/* ================= IMAGE ================= */
+img{
+  display:block;
+  max-width:100%;
+}
+
+/* ================= SECTION SPACING ================= */
+section{
+  padding-top:70px;
+  padding-bottom:70px;
+}
+
+/* remove spacing above hero */
+section:first-of-type{
+  padding-top:0;
+}
+
+/* ================= BUTTON ================= */
+button{
+  display:inline-block;
+}
+
+/* ================= NAVBAR DROPDOWN ================= */
+
+nav span{
+  position: relative;
+}
+
+/* dropdown box */
+nav span::after{
+  content: attr(data-menu);
+  position:absolute;
+  top:35px;
+  left:0;
+  background:white;
+  border:1px solid #e5e7eb;
+  box-shadow:0 10px 20px rgba(0,0,0,0.08);
+  padding:12px 18px;
+  min-width:180px;
+  line-height:28px;
+  font-size:14px;
+  color:#374151;
+
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:.25s;
+  white-space:pre;
+  z-index:999;
+}
+
+/* show dropdown */
+nav span:hover::after{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+/* rotate arrow */
+nav span:hover svg{
+  transform:rotate(180deg);
+  transition:.3s;
+}
